@@ -1,3 +1,4 @@
+Dòng 1 từ B
 Dòng 1 từ A
 Hello
 Xin chao
