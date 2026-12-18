@@ -1,4 +1,3 @@
-Dòng 1 từ B
-Dòng 1 từ A
+Dòng 1 từ A và B
 Hello
 Xin chao
