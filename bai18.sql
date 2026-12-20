@@ -6,3 +6,6 @@ SELECT * FROM may_moc WHERE gio_chay >= 1000;
 
 -- Cau 3: Tất cả máy, xếp giờ chạy giảm dần
 SELECT * FROM may_moc order by gio_chay DESC;
+
+-- Cau 4: Máy loại Tien hoặc Phay
+SELECT * FROM may_moc WHERE loai in ('Phay', 'Tien');
