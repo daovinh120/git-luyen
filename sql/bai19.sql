@@ -1,2 +1,2 @@
 --Đếm tổng số máy
-SELECT * FROM may_moc;
+SELECT COUNT(*) FROM may_moc;
