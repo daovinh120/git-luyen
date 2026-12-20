@@ -10,3 +10,9 @@ FROM may_moc m
 	RIGHT JOIN xuong x
     	ON m.xuong=x.ten
 GROUP BY x.ten;
+
+--Các loại máy có tổng giờ chạy từ 2000 trở lên, dùng GROUP BY loai và HAVING
+SELECT loai, SUM(gio_chay) tong_gio_chay
+FROM may_moc
+GROUP BY loai
+HAVING SUM(gio_chay) >= 2000;
