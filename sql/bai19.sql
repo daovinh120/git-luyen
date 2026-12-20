@@ -22,3 +22,10 @@ SELECT m.ten, x.quan_ly
 FROM may_moc m
 	JOIN xuong x
     	ON m.xuong=x.ten;
+
+--Liệt kê mọi xưởng kèm số máy, kể cả xưởng không có máy, dùng LEFT JOIN và COUNT(may_moc.id)
+SELECT x.ten, COUNT(m.id)
+FROM xuong x
+	LEFT JOIN may_moc m
+    	ON x.ten=m.xuong
+GROUP BY x.ten;
