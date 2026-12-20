@@ -9,3 +9,6 @@ SELECT * FROM may_moc order by gio_chay DESC;
 
 -- Cau 4: Máy loại Tien hoặc Phay
 SELECT * FROM may_moc WHERE loai in ('Phay', 'Tien');
+
+-- Cau 5: Máy có tên chứa chữ CNC
+SELECT * FROM may_moc WHERE ten like '%cnc%';
