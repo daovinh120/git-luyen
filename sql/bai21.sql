@@ -46,3 +46,10 @@ FROM don AS d
     JOIN chi_tiet_don AS ctd
     ON d.id=ctd.don_id
 GROUP BY d.id;
+
+-- Mỗi nhà cung cấp có bao nhiêu đơn.
+SELECT ncc.ten, COUNT(ctd.don_id) AS tong_so_don
+FROM nha_cung_cap AS ncc
+    JOIN chi_tiet_don AS ctd
+        ON ncc.id=ctd.nha_cung_cap_id
+GROUP BY ncc.id;
