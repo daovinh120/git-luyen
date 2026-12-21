@@ -53,3 +53,12 @@ FROM nha_cung_cap AS ncc
     JOIN chi_tiet_don AS ctd
         ON ncc.id=ctd.nha_cung_cap_id
 GROUP BY ncc.id;
+
+-- Vật tư nào được nhập với đơn giá thay đổi giữa các đơn.
+SELECT DISTINCT vt.ten
+FROM chi_tiet_don AS ctd1
+    JOIN chi_tiet_don AS ctd2
+        ON ctd1.vat_tu_id=ctd2.vat_tu_id
+    JOIN vat_tu AS vt
+        ON vt.id=ctd1.vat_tu_id
+WHERE ctd1.don_gia<>ctd2.don_gia;
