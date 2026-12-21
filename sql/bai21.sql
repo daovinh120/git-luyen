@@ -16,29 +16,29 @@ CREATE TABLE IF NOT EXISTS vat_tu(
 
 CREATE TABLE IF NOT EXISTS don(
     id INT PRIMARY KEY AUTO_INCREMENT,
-    ngay DATE NOT NULL
+    ngay DATE NOT NULL,
+    nha_cung_cap_id INT NOT NULL,
+    FOREIGN KEY (nha_cung_cap_id) REFERENCES nha_cung_cap(id)
 );
 
 CREATE TABLE IF NOT EXISTS chi_tiet_don(
     don_id INT NOT NULL,
-    nha_cung_cap_id INT NOT NULL,
     vat_tu_id INT NOT NULL,
     so_luong INT NOT NULL DEFAULT 0,
-    don_gia DECIMAL(10, 0) DEFAULT 0,
-    PRIMARY KEY (don_id, nha_cung_cap_id, vat_tu_id),
+    don_gia DECIMAL(10, 0) NOT NUll DEFAULT 0,
+    PRIMARY KEY (don_id, vat_tu_id),
     FOREIGN KEY (don_id) REFERENCES don(id),
-    FOREIGN KEY (nha_cung_cap_id) REFERENCES nha_cung_cap(id),
     FOREIGN KEY (vat_tu_id) REFERENCES vat_tu(id)
 );
 
 INSERT INTO nha_cung_cap(ten, sdt) VALUES ('Cong ty An Phat', '0901111111'), ('Cong ty Binh Minh', '0902222222');
 INSERT INTO vat_tu(ten, don_vi) VALUES ('Dau nhot', 'lit'), ('Gang tay', 'doi'), ('Day curoa', 'soi');
-INSERT INTO don(ngay) VALUES ('2026-12-01'), ('2026-12-03'), ('2026-12-05');
+INSERT INTO don(ngay, nha_cung_cap_id) VALUES ('2026-12-01', 1), ('2026-12-03', 2), ('2026-12-05', 1);
 INSERT INTO chi_tiet_don VALUES 
-(1, 1, 1, 20, 80000),
-(1, 1, 2, 50, 12000),
-(2, 2, 1, 10, 85000),
-(3, 1, 3, 5, 150000);
+(1, 1, 20, 80000),
+(1, 2, 50, 12000),
+(2, 1, 10, 85000),
+(3, 3, 5, 150000);
 
 -- Tổng tiền của từng đơn nhập
 SELECT d.id AS ma_don, SUM(ctd.don_gia * ctd.so_luong) AS tong_tien
@@ -48,10 +48,10 @@ FROM don AS d
 GROUP BY d.id;
 
 -- Mỗi nhà cung cấp có bao nhiêu đơn.
-SELECT ncc.ten, COUNT(ctd.don_id) AS tong_so_don
+SELECT ncc.ten, COUNT(d.id) AS tong_so_don
 FROM nha_cung_cap AS ncc
-    JOIN chi_tiet_don AS ctd
-        ON ncc.id=ctd.nha_cung_cap_id
+    JOIN don AS d
+        ON ncc.id=d.nha_cung_cap_id
 GROUP BY ncc.id;
 
 -- Vật tư nào được nhập với đơn giá thay đổi giữa các đơn.
