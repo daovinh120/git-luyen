@@ -1,0 +1,3 @@
+-- Tách bảng ra: nha_cung_cap (id, ten, sdt), vat_tu (id, ten, don_vi, don_gia, nha_cung_cap_id), don (id, ngay, thanh_tien), chi_tiet_don (don_id, nha_cung_cap_id, vat_tu_id, so_luong)
+-- Cột id độc nhất, không trùng, không rỗng
+-- Các bảng quan hệ với nhau thông qua các cột khóa chính, khóa ngoại
