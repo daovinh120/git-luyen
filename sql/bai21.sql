@@ -38,4 +38,11 @@ INSERT INTO chi_tiet_don VALUES
 (1, 1, 1, 20, 80000),
 (1, 1, 2, 50, 12000),
 (2, 2, 1, 10, 85000),
-(3, 1, 3, 5, 150000)
+(3, 1, 3, 5, 150000);
+
+-- Tổng tiền của từng đơn nhập
+SELECT d.id AS ma_don, SUM(ctd.don_gia * ctd.so_luong) AS tong_tien
+FROM don AS d
+    JOIN chi_tiet_don AS ctd
+    ON d.id=ctd.don_id
+GROUP BY d.id;
