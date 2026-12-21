@@ -30,3 +30,12 @@ CREATE TABLE IF NOT EXISTS chi_tiet_don(
     FOREIGN KEY (nha_cung_cap_id) REFERENCES nha_cung_cap(id),
     FOREIGN KEY (vat_tu_id) REFERENCES vat_tu(id)
 );
+
+INSERT INTO nha_cung_cap(ten, sdt) VALUES ('Cong ty An Phat', '0901111111'), ('Cong ty Binh Minh', '0902222222');
+INSERT INTO vat_tu(ten, don_vi) VALUES ('Dau nhot', 'lit'), ('Gang tay', 'doi'), ('Day curoa', 'soi');
+INSERT INTO don(ngay) VALUES ('2026-12-01'), ('2026-12-03'), ('2026-12-05');
+INSERT INTO chi_tiet_don VALUES 
+(1, 1, 1, 20, 80000),
+(1, 1, 2, 50, 12000),
+(2, 2, 1, 10, 85000),
+(3, 1, 3, 5, 150000)
