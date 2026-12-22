@@ -1,6 +1,6 @@
--- Tách bảng ra: nha_cung_cap (id, ten, sdt), vat_tu (id, ten, don_vi), don (id, ngay), chi_tiet_don (don_id, nha_cung_cap_id, vat_tu_id, so_luong, don_gia)
--- Cột id độc nhất, không trùng, không rỗng. Các bảng quan hệ với nhau thông qua các cột khóa chính, khóa ngoại
--- Dùng id làm khóa ngoại vì dữ liệu thống nhất và thường không thay đổi. Nếu dùng các kiểu như varchar, ... thì việc so sánh ký tự đôi lúc sẽ khó khăn và gây, dẫn đến sai dữ liệu
+-- Bảng cũ lặp thông tin ten_nha_cung_cap, sdt_ncc, ten_vat_tu, don_vi
+-- Lặp như vậy sẽ khó khăn khi chỉnh sửa, nó sẽ không đồng bộ. Ví dụ sửa tên nhà cung cấp thì phải sửa toàn bộ các record có tên nhà cung cấp đó, không thì xót gây ra sai dữ liệu
+-- Tách bảng ra riêng sẽ giữ giúp đồng bộ và dễ bảo trì, phần nào lo phần đó, không ảnh hưởng và các bảng làm việc với nhau thông qua id
 
 CREATE TABLE IF NOT EXISTS nha_cung_cap(
     id INT PRIMARY KEY AUTO_INCREMENT,
