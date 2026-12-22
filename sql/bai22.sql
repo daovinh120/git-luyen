@@ -19,3 +19,12 @@ SELECT ktv.ten, COUNT(lbt.ky_thuat_vien_id)
   LEFT JOIN lich_bao_tri AS lbt
   ON ktv.id=lbt.ky_thuat_vien_id
 GROUP BY ktv.id;
+
+-- Phụ tùng dùng nhiều nhất: tổng so_luong theo từng phụ tùng, sắp giảm dần, lấy 3 dòng đầu
+SELECT pt.ten, SUM(btpt.so_luong) AS tong_so_luong 
+FROM phu_tung AS pt 
+  JOIN bao_tri_phu_tung AS btpt 
+  ON pt.id=btpt.phu_tung_id 
+GROUP BY pt.id 
+ORDER BY SUM(btpt.so_luong) DESC 
+LIMIT 3;
