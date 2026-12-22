@@ -28,3 +28,15 @@ FROM phu_tung AS pt
 GROUP BY pt.id 
 ORDER BY SUM(btpt.so_luong) DESC 
 LIMIT 3;
+
+-- Máy được bảo trì nhiều hơn số lần trung bình của tất cả máy
+WITH bao_tri_may AS (
+  SELECT may_id, COUNT(*) AS so_lan_bao_tri 
+  FROM lich_bao_tri 
+  GROUP BY may_id
+) 
+SELECT m.ten 
+FROM may_moc AS m 
+  JOIN bao_tri_may AS btm 
+  ON m.id=btm.may_id 
+WHERE btm.so_lan_bao_tri > (SELECT AVG(so_lan_bao_tri) FROM bao_tri_may);
