@@ -12,3 +12,10 @@ FROM xuong AS x
   ON x.id=m.xuong_id 
 GROUP BY x.ten 
 HAVING COUNT(m.id) >= 2;
+
+-- Mỗi kỹ thuật viên đã bảo trì bao nhiêu lần, kể cả người chưa làm lần nào (hiện số 0)
+SELECT ktv.ten, COUNT(lbt.ky_thuat_vien_id) 
+  FROM ky_thuat_vien AS ktv
+  LEFT JOIN lich_bao_tri AS lbt
+  ON ktv.id=lbt.ky_thuat_vien_id
+GROUP BY ktv.id;
