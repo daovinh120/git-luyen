@@ -43,4 +43,17 @@ FROM may_moc AS m
   ON m.id=btm.may_id 
 WHERE btm.so_lan_bao_tri > (SELECT AVG(so_lan_bao_tri) FROM bao_tri_may);
 
+EXPLAIN SELECT ktv.ten, COUNT(lbt.ky_thuat_vien_id)
+  FROM ky_thuat_vien AS ktv
+  LEFT JOIN lich_bao_tri AS lbt
+  ON ktv.id=lbt.ky_thuat_vien_id
+GROUP BY ktv.id;
+
 -- Khi dùng index ta tạo index cho các cột hay dùng trong where, join, order by. Index giúp truy vấn nhanh hơn, nhưng khi chỉnh sửa thì sẽ gây chậm vì nó vừa thay đổi bảng gốc + bảng index. Tránh Index bừa làm tăng dung lượng và truy vấn nặng thêm
+CREATE INDEX id_may_moc ON may_moc(id);
+
+EXPLAIN SELECT ktv.ten, COUNT(lbt.ky_thuat_vien_id)
+  FROM ky_thuat_vien AS ktv
+  LEFT JOIN lich_bao_tri AS lbt
+  ON ktv.id=lbt.ky_thuat_vien_id
+GROUP BY ktv.id
