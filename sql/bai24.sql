@@ -73,7 +73,9 @@ WHERE dslbt.so_lan > (SELECT AVG(so_lan) FROM dem_so_lan_bao_tri);
 -- Mong đợi: xem trước ra 3 dòng. Sau UPDATE:
 --   Banh xe 110000 | Luoi dao 500000 | Vo lang 165000 | Dau noi 200000 | Day curoa 88000
 -- Viết ở đây:
-
+SELECT * FROM phu_tung WHERE gia < 200000;
+UPDATE phu_tung SET gia=gia + (gia * 0.1) WHERE gia < 200000;
+SELECT * FROM phu_tung;
 
 -- Câu 6 (DELETE có WHERE)
 -- Xóa các phụ tùng chưa từng dùng trong lần bảo trì nào.
