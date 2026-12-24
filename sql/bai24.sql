@@ -118,3 +118,7 @@ SELECT * FROM may_moc;
 -- Mong đợi ở dòng lbt: trước là type = ALL, key = NULL. Sau là type = ref, key = tên index của bạn.
 -- Viết ở đây:
 
+-- a: type=ALL, key=null
+-- b: CREATE INDEX ngay_bao_tri ON lich_bao_tri(ngay);
+-- c: type=ref, key=ngay_bao_tri
+-- d: Tôi chọn cột ngày vì cột này được dùng để lọc
