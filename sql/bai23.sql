@@ -13,7 +13,7 @@ SELECT m.ten, x.ten FROM may_moc AS m JOIN xuong AS x ON m.xuong_id=x.id;
 DELETE FROM lich_bao_tri WHERE id=1;
 -- Tương tự nếu xóa máy có lịch bảo trì cũng sẽ báo lỗi do bảng lich_bao_tri đang có khóa ngoại may_id với bảng may_moc nên khi xóa thằng tham chiéu sẽ bị lỗi.
 -- Muốn xóa lịch số 1 thì phải xóa record ở bảng bao_tri_phu_tung trước vì bảng này có tham chiếu id của bảng lich_bao_tri
-DELETE FROM bao_tri_phu_tung WHERE may_id = 1;
+DELETE FROM bao_tri_phu_tung WHERE bao_tri_id = 1;
 DELETE FROM lich_bao_tri WHERE id=1;
 
 -- Dùng transaction: START TRANSACTION, INSERT một lịch bảo trì mới, UPDATE số giờ của máy đó, rồi ROLLBACK. Dùng SELECT chứng minh dữ liệu không đổi. Làm lại y hệt nhưng kết thúc bằng COMMIT và SELECT chứng minh dữ liệu đã đổi.
@@ -33,5 +33,5 @@ COMMIT;
 SELECT * FROM may_moc;
 SELECT * FROM lich_bao_tri;
 
--- Dùng transaction khi làm các giao dịch ví dụ tiền bạc, chuyển khoản, đồng bộ dữ liệu. Nó an toàn vì chỉ cần 1 trong các bước thực thi của TRANSACTION lỗi thì nó sẽ trả lại nguyên bản trước đó mà không ảnh hưởng dữ liệu.
+-- Dùng transaction khi làm các giao dịch ví dụ tiền bạc, chuyển khoản, đồng bộ dữ liệu. Nó an toàn vì chỉ cần 1 trong các bước thực thi của TRANSACTION lỗi thì ở các ngôn ngữ như php có thể try catch và sẽ trả lại nguyên bản trước đó mà không ảnh hưởng dữ liệu.
 -- Nếu không dùng transaction thì khi một vài lệnh bị lỗi thì có thể nó dừng tại đó nhưng các câu lệnh trước đó thực thi thành công thì đã được cập nhật trên dữ liệu khiến dữ liệu không nhất quán, lỗi ảnh hưởng các logic sau.
