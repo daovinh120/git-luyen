@@ -83,7 +83,9 @@ SELECT * FROM phu_tung;
 -- Viết 3 lệnh: SELECT xem trước, DELETE, SELECT cả bảng để kiểm tra.
 -- Mong đợi: xem trước ra 1 dòng (Day curoa). Sau DELETE còn 4 phụ tùng.
 -- Viết ở đây:
-
+SELECT pt.ten FROM phu_tung AS pt WHERE pt.id NOT IN (SELECT phu_tung_id FROM bao_tri_phu_tung);
+DELETE FROM phu_tung WHERE id NOT IN (SELECT phu_tung_id FROM bao_tri_phu_tung);
+SELECT * FROM phu_tung;
 
 -- Câu 7 (TRANSACTION)
 -- Ghi nhận 1 lần bảo trì mới, cả 3 việc nằm trong cùng 1 transaction rồi COMMIT:
