@@ -29,3 +29,6 @@ UPDATE may_moc SET gio_chay=gio_chay+100 WHERE id=2;
 COMMIT;
 SELECT * FROM may_moc;
 SELECT * FROM lich_bao_tri;
+
+-- Dùng transaction khi làm các giao dịch ví dụ tiền bạc, chuyển khoản, đồng bộ dữ liệu. Nó an toàn vì chỉ cần 1 trong các bước thực thi của TRANSACTION lỗi thì nó sẽ trả lại nguyên bản trước đó mà không ảnh hưởng dữ liệu.
+-- Nếu không dùng transaction thì khi một vài lệnh bị lỗi thì có thể nó dừng tại đó nhưng các câu lệnh trước đó thực thi thành công thì đã được cập nhật trên dữ liệu khiến dữ liệu không nhất quán, lỗi ảnh hưởng các logic sau.
