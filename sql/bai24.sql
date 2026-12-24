@@ -56,7 +56,16 @@ ORDER BY SUM(btpt.so_luong * pt.gia) DESC;
 -- Đầu ra: ten_ktv, so_lan (nhiều xếp trước)
 -- Mong đợi 2 dòng: Kem 5 | Cam 3
 -- Viết ở đây:
-
+WITH dem_so_lan_bao_tri AS (
+  SELECT ktv.id, ktv.ten, COUNT(lbt.id) AS so_lan
+  FROM ky_thuat_vien AS ktv
+    LEFT JOIN lich_bao_tri AS lbt ON ktv.id=lbt.ky_thuat_vien_id
+  GROUP BY ktv.id
+)
+SELECT ktv.ten AS ten_ktv, dslbt.so_lan
+FROM ky_thuat_vien AS ktv
+  JOIN dem_so_lan_bao_tri AS dslbt ON ktv.id=dslbt.id
+WHERE dslbt.so_lan > (SELECT AVG(so_lan) FROM dem_so_lan_bao_tri);
 
 -- Câu 5 (UPDATE có WHERE)
 -- Tăng giá 10% cho các phụ tùng có giá DƯỚI 200.000. Chỉ chạy UPDATE 1 lần.
