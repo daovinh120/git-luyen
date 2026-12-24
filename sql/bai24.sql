@@ -1,0 +1,89 @@
+-- BÀI 24: ÔN TỔNG HỢP SQL (MySQL 8)
+-- Chạy file bai24-du-lieu.sql trước. Làm theo thứ tự từ câu 1 đến câu 8.
+-- Kết quả của bạn phải khớp phần "Mong đợi". Tên cột đầu ra đặt đúng như đề (dùng AS).
+USE bao_tri_b24;
+
+-- Câu 1 (JOIN nhiều bảng)
+-- Liệt kê các lần bảo trì có loại 'sua chua', ngày cũ xếp trước.
+-- Đầu ra: ngay, ten_may, ten_xuong, ten_ktv
+-- Mong đợi 5 dòng:
+--   2026-01-12 | May tien 1 | Xuong A | Kem
+--   2026-03-05 | May phay 2 | Xuong B | Kem
+--   2026-05-17 | May phay 2 | Xuong B | Cam
+--   2026-07-08 | May tien 2 | Xuong A | Kem
+--   2026-09-15 | May phay 1 | Xuong B | Cam
+-- Viết ở đây:
+SELECT lbt.ngay, m.ten AS ten_may, x.ten AS ten_xuong, ktv.ten AS ten_ktv 
+FROM lich_bao_tri AS lbt 
+  JOIN may_moc AS m ON lbt.may_id=m.id 
+  JOIN ky_thuat_vien AS ktv ON lbt.ky_thuat_vien_id=ktv.id 
+  JOIN xuong AS x ON m.xuong_id=x.id 
+WHERE lbt.loai='sua chua' 
+ORDER BY ngay ASC;
+
+
+-- Câu 2 (LEFT JOIN + GROUP BY)
+-- Đếm số máy của mỗi xưởng, xưởng không có máy vẫn phải hiện số 0. Xếp theo tên xưởng.
+-- Đầu ra: ten_xuong, so_may
+-- Mong đợi 4 dòng: Xuong A 3 | Xuong B 2 | Xuong C 1 | Xuong D 0
+-- Viết ở đây:
+
+
+-- Câu 3 (JOIN + GROUP BY + HAVING)
+-- Tổng tiền phụ tùng của mỗi máy (so_luong nhân gia), chỉ hiện máy từ 1.000.000 trở lên,
+-- tiền nhiều xếp trước.
+-- Đầu ra: ten_may, tong_tien
+-- Mong đợi 3 dòng: May phay 2 1750000 | May tien 2 1300000 | May tien 1 1000000
+-- Viết ở đây:
+
+
+-- Câu 4 (CTE hoặc subquery)
+-- Tìm kỹ thuật viên có số lần bảo trì LỚN HƠN số lần trung bình của một kỹ thuật viên.
+-- Trung bình tính trên cả 4 người, người chưa làm lần nào tính là 0: 9 lần / 4 người = 2,25.
+-- Số trung bình phải do SQL tự tính, không gõ thẳng 2.25.
+-- Đầu ra: ten_ktv, so_lan (nhiều xếp trước)
+-- Mong đợi 2 dòng: Kem 5 | Cam 3
+-- Viết ở đây:
+
+
+-- Câu 5 (UPDATE có WHERE)
+-- Tăng giá 10% cho các phụ tùng có giá DƯỚI 200.000. Chỉ chạy UPDATE 1 lần.
+-- Viết 3 lệnh: SELECT xem trước các dòng sắp bị sửa, UPDATE, SELECT cả bảng để kiểm tra.
+-- Mong đợi: xem trước ra 3 dòng. Sau UPDATE:
+--   Banh xe 110000 | Luoi dao 500000 | Vo lang 165000 | Dau noi 200000 | Day curoa 88000
+-- Viết ở đây:
+
+
+-- Câu 6 (DELETE có WHERE)
+-- Xóa các phụ tùng chưa từng dùng trong lần bảo trì nào.
+-- Phải để SQL tự tìm ra, không gõ thẳng id hay tên phụ tùng.
+-- Viết 3 lệnh: SELECT xem trước, DELETE, SELECT cả bảng để kiểm tra.
+-- Mong đợi: xem trước ra 1 dòng (Day curoa). Sau DELETE còn 4 phụ tùng.
+-- Viết ở đây:
+
+
+-- Câu 7 (TRANSACTION)
+-- Ghi nhận 1 lần bảo trì mới, cả 3 việc nằm trong cùng 1 transaction rồi COMMIT:
+--   a) Thêm lich_bao_tri: id 10, máy 5, ngày 2026-12-25, loại 'dinh ky', kỹ thuật viên 4
+--   b) Thêm bao_tri_phu_tung: lần bảo trì 10 dùng 1 cái phụ tùng số 4
+--   c) Đưa gio_chay của máy 5 về 0
+-- Sau COMMIT, viết SELECT để kiểm tra.
+-- Mong đợi: lich_bao_tri có 10 dòng, bao_tri_phu_tung có 10 dòng, máy 5 có gio_chay = 0,
+-- các máy khác giữ nguyên giờ chạy.
+-- Viết ở đây:
+
+
+-- Câu 8 (EXPLAIN + INDEX)
+-- Cho câu truy vấn sau:
+--   SELECT lbt.id, lbt.ngay, m.ten
+--   FROM lich_bao_tri AS lbt
+--     JOIN may_moc AS m ON m.id = lbt.may_id
+--   WHERE lbt.ngay = '2026-05-17';
+-- a) Chạy EXPLAIN câu trên, ghi lại cột type và key của dòng lbt.
+-- b) Tạo ĐÚNG 1 index giúp câu này, tự chọn bảng và cột. Gợi ý: cột nào dùng để lọc mà chưa có index?
+--    (Khóa chính và khóa ngoại thì MySQL đã có index sẵn.)
+-- c) Chạy lại đúng EXPLAIN đó.
+-- d) Viết 1 dòng chú thích: vì sao chọn cột đó.
+-- Mong đợi ở dòng lbt: trước là type = ALL, key = NULL. Sau là type = ref, key = tên index của bạn.
+-- Viết ở đây:
+
