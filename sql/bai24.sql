@@ -27,7 +27,11 @@ ORDER BY ngay ASC;
 -- Đầu ra: ten_xuong, so_may
 -- Mong đợi 4 dòng: Xuong A 3 | Xuong B 2 | Xuong C 1 | Xuong D 0
 -- Viết ở đây:
-
+SELECT x.ten AS ten_xuong, COUNT(m.id) AS so_may 
+FROM xuong AS x 
+  LEFT JOIN may_moc AS m ON x.id=m.xuong_id 
+GROUP BY x.id 
+ORDER BY x.ten;
 
 -- Câu 3 (JOIN + GROUP BY + HAVING)
 -- Tổng tiền phụ tùng của mỗi máy (so_luong nhân gia), chỉ hiện máy từ 1.000.000 trở lên,
