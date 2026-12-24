@@ -65,7 +65,8 @@ WITH dem_so_lan_bao_tri AS (
 SELECT ktv.ten AS ten_ktv, dslbt.so_lan
 FROM ky_thuat_vien AS ktv
   JOIN dem_so_lan_bao_tri AS dslbt ON ktv.id=dslbt.id
-WHERE dslbt.so_lan > (SELECT AVG(so_lan) FROM dem_so_lan_bao_tri);
+WHERE dslbt.so_lan > (SELECT AVG(so_lan) FROM dem_so_lan_bao_tri)
+ORDER BY dslbt.so_lan DESC;
 
 -- Câu 5 (UPDATE có WHERE)
 -- Tăng giá 10% cho các phụ tùng có giá DƯỚI 200.000. Chỉ chạy UPDATE 1 lần.
@@ -100,6 +101,7 @@ START TRANSACTION;
 INSERT INTO lich_bao_tri VALUES (10, 5, '2026-12-25', 'dinh ky', 4);
 INSERT INTO bao_tri_phu_tung VALUES (10, 4, 1);
 UPDATE may_moc SET gio_chay=0 WHERE id=5;
+COMMIT;
 SELECT * FROM lich_bao_tri;
 SELECT * FROM bao_tri_phu_tung;
 SELECT * FROM may_moc;
