@@ -12,3 +12,20 @@ SELECT m.ten, x.ten FROM may_moc AS m JOIN xuong AS x ON m.xuong_id=x.id;
 -- Lệnh delete bên dưới lỗi vì bảng bao_tri_phu_tung đang có record tham chiếu đến lich_bao_tri thông qua khóa ngoại
 DELETE FROM lich_bao_tri WHERE id=1;
 -- Tương tự nếu xóa máy có lịch bảo trì cũng sẽ báo lỗi do bảng lich_bao_tri đang có khóa ngoại may_id với bảng may_moc nên khi xóa thằng tham chiéu sẽ bị lỗi.
+
+-- Dùng transaction: START TRANSACTION, INSERT một lịch bảo trì mới, UPDATE số giờ của máy đó, rồi ROLLBACK. Dùng SELECT chứng minh dữ liệu không đổi. Làm lại y hệt nhưng kết thúc bằng COMMIT và SELECT chứng minh dữ liệu đã đổi.
+SELECT * FROM may_moc;
+SELECT * FROM lich_bao_tri;
+START TRANSACTION;
+INSERT INTO lich_bao_tri(may_id, ngay, loai, ky_thuat_vien_id) VALUES (2, '2026-12-25', 'sua chua', 5);
+UPDATE may_moc SET gio_chay=gio_chay+100 WHERE id=2;
+ROLLBACK;
+SELECT * FROM may_moc;
+SELECT * FROM lich_bao_tri;
+
+START TRANSACTION;
+INSERT INTO lich_bao_tri(may_id, ngay, loai, ky_thuat_vien_id) VALUES (2, '2026-12-25', 'sua chua',$
+UPDATE may_moc SET gio_chay=gio_chay+100 WHERE id=2;
+COMMIT;
+SELECT * FROM may_moc;
+SELECT * FROM lich_bao_tri;
