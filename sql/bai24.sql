@@ -39,6 +39,14 @@ ORDER BY x.ten;
 -- Đầu ra: ten_may, tong_tien
 -- Mong đợi 3 dòng: May phay 2 1750000 | May tien 2 1300000 | May tien 1 1000000
 -- Viết ở đây:
+SELECT m.ten AS ten_may, SUM(btpt.so_luong * pt.gia) AS tong_tien
+FROM bao_tri_phu_tung AS btpt
+  JOIN lich_bao_tri AS lbt ON btpt.bao_tri_id=lbt.id
+  JOIN phu_tung AS pt ON pt.id=btpt.phu_tung_id
+  JOIN may_moc AS m ON lbt.may_id=m.id
+GROUP BY m.id
+HAVING SUM(btpt.so_luong * pt.gia) >= 1000000
+ORDER BY SUM(btpt.so_luong * pt.gia) DESC;
 
 
 -- Câu 4 (CTE hoặc subquery)
