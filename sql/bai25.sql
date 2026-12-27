@@ -68,4 +68,9 @@ SELECT * FROM lich_bao_tri;
 -- Sau COMMIT, viết SELECT để kiểm tra 2 bảng.
 -- Mong đợi: lich_bao_tri còn 8 dòng, bao_tri_phu_tung còn 8 dòng, không còn dòng nào của lần bảo trì 4.
 -- Viết ở đây:
-
+START TRANSACTION;
+DELETE FROM bao_tri_phu_tung WHERE bao_tri_id=4;
+DELETE FROM lich_bao_tri WHERE id=4;
+COMMIT;
+SELECT * FROM lich_bao_tri;
+SELECT * FROM bao_tri_phu_tung;
