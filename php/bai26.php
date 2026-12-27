@@ -63,10 +63,19 @@ var_dump(canBaoTri(3100));   // Mong đợi: bool(true)
 // Đầu vào: danh sách máy. Đầu ra: tổng gio_chay. Danh sách rỗng thì ra 0.
 // Dùng foreach.
 // Viết hàm ở đây:
+function tongGio(array $ds): int {
+  if (count($ds) < 1) return 0;
 
+  $tongGioChay = 0;
+  foreach ($ds as $may) {
+    $tongGioChay += $may['gio_chay'];  
+  }
 
-// echo tongGio($dsMay) . PHP_EOL;   // Mong đợi: 9000
-// echo tongGio([]) . PHP_EOL;       // Mong đợi: 0
+  return $tongGioChay;
+}
+
+echo tongGio($dsMay) . PHP_EOL;   // Mong đợi: 9000
+echo tongGio([]) . PHP_EOL;       // Mong đợi: 0
 
 
 // Câu 4: locTheoXuong(array $ds, string $xuong): array
