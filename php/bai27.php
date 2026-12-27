@@ -55,9 +55,14 @@ echo chuanHoaTen('MAY HAN 2') . PHP_EOL;       // Mong đợi: May han 2
 //   - 'ten' được chuẩn hóa bằng hàm ở câu 1
 //   - 'gio_chay' phải là số nguyên, không phải chuỗi
 // Viết hàm ở đây:
+function tachDong(string $dong): array {
+  [$ten, $gio_chay, $xuong] = explode(';', $dong);
+  $ten = chuanHoaTen($ten);
+  $gio_chay = (int) $gio_chay;
+  return ['ten' => $ten, 'gio_chay' => $gio_chay, 'xuong' => $xuong];
+}
 
-
-// var_dump(tachDong(' may HAN 1;700;B'));
+var_dump(tachDong(' may HAN 1;700;B'));
 // Mong đợi:
 //   array(3) {
 //     ["ten"]=>
