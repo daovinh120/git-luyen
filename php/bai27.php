@@ -104,9 +104,16 @@ echo count(demTheoXuong([])) . PHP_EOL;   // Mong đợi: 0
 // Đầu vào: danh sách máy. Đầu ra: mảng có khóa là tên xưởng, giá trị là tổng gio_chay.
 // Giống SUM(gio_chay) ... GROUP BY xuong. Danh sách rỗng thì trả về [].
 // Viết hàm ở đây:
+function tongGioTheoXuong(array $ds): array {
+  $result = [];
+  foreach ($ds as $may) {
+   $result[$may['xuong']] = $result[$may['xuong']] ?? 0;
+   $result[$may['xuong']] += $may['gio_chay'];
+  }
+  return $result;
+}
 
-
-// print_r(tongGioTheoXuong($dsMay));
+print_r(tongGioTheoXuong($dsMay));
 // Mong đợi:
 //   Array
 //   (
@@ -114,7 +121,7 @@ echo count(demTheoXuong([])) . PHP_EOL;   // Mong đợi: 0
 //       [B] => 3900
 //       [C] => 400
 //   )
-// echo count(tongGioTheoXuong([])) . PHP_EOL;   // Mong đợi: 0
+echo count(tongGioTheoXuong([])) . PHP_EOL;   // Mong đợi: 0
 
 
 // Câu 5: taoBaoCao(array $tong): string
