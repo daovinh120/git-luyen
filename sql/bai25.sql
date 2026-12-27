@@ -45,7 +45,12 @@ ORDER BY m.id ASC;
 --   Xuong C | May khoan 1 | 400
 -- Gợi ý: bước 1 tìm giờ chạy cao nhất của từng xưởng, bước 2 nối lại với may_moc để lấy tên máy.
 -- Viết ở đây:
-
+SELECT x.ten AS ten_xuong, m.ten AS ten_may, m.gio_chay AS gio_chay 
+FROM xuong AS x 
+  JOIN may_moc AS m ON x.id=m.xuong_id 
+  JOIN (SELECT xuong_id, MAX(gio_chay) AS gio_chay FROM may_moc GROUP BY xuong_id) AS mgc ON mgc.xuong_id=x.id 
+WHERE mgc.gio_chay=m.gio_chay 
+ORDER BY x.ten;
 
 -- Câu 4 (UPDATE có 2 điều kiện)
 -- Chuyển các lịch bảo trì của Kem (kỹ thuật viên 1) từ ngày 2026-07-01 trở đi sang cho Minh (kỹ thuật viên 4).
