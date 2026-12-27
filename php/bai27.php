@@ -129,11 +129,18 @@ echo count(tongGioTheoXuong([])) . PHP_EOL;   // Mong đợi: 0
 // các xưởng cách nhau bằng " | ". Mảng rỗng thì trả về "Chua co du lieu".
 // Dùng foreach lấy cả khóa lẫn giá trị, rồi implode. Cuối chuỗi không được thừa " | ".
 // Viết hàm ở đây:
+function taoBaoCao(array $tong): string {
+  $texts = [];
+  foreach ($tong as $xuong => $gio_chay) {
+    $texts[] = 'Xuong ' . $xuong . ': ' . $gio_chay . ' gio';
+  }
 
+  return count($texts) > 0 ? implode(' | ', $texts) : 'Chua co du lieu';
+}
 
-// echo taoBaoCao(tongGioTheoXuong($dsMay)) . PHP_EOL;
+echo taoBaoCao(tongGioTheoXuong($dsMay)) . PHP_EOL;
 // Mong đợi: Xuong A: 4700 gio | Xuong B: 3900 gio | Xuong C: 400 gio
-// echo taoBaoCao([]) . PHP_EOL;   // Mong đợi: Chua co du lieu
+echo taoBaoCao([]) . PHP_EOL;   // Mong đợi: Chua co du lieu
 
 
 // CHECKLIST TRƯỚC KHI NỘP
