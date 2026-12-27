@@ -82,16 +82,26 @@ echo tongGio([]) . PHP_EOL;       // Mong đợi: 0
 // Đầu vào: danh sách máy và tên xưởng. Đầu ra: mảng gồm các máy thuộc xưởng đó.
 // Không có máy nào thì trả về mảng rỗng []. Dùng foreach + if.
 // Viết hàm ở đây:
+function locTheoXuong(array $ds, string $xuong): array {
+  if (count($ds) < 1) return [];
 
+  $ds_may = [];
+  foreach ($ds as $may) {
+    if ($may['xuong'] === $xuong) {
+      $ds_may[] = $may;
+    }
+  }
+  return $ds_may;
+}
 
-// foreach (locTheoXuong($dsMay, 'A') as $may) {
-//     echo moTaMay($may) . PHP_EOL;
-// }
+foreach (locTheoXuong($dsMay, 'A') as $may) {
+  echo moTaMay($may) . PHP_EOL;
+}
 // Mong đợi 3 dòng:
 //   May tien 1: 1200 gio
 //   May tien 2: 2500 gio
 //   May mai 1: 1000 gio
-// echo count(locTheoXuong($dsMay, 'D')) . PHP_EOL;   // Mong đợi: 0
+echo count(locTheoXuong($dsMay, 'D')) . PHP_EOL;   // Mong đợi: 0
 
 
 // Câu 5: timMay(array $ds, int $id): ?array
