@@ -27,7 +27,14 @@ ORDER BY m.id ASC;
 --   May tien 1 1 | May tien 2 1 | May phay 1 1 | May phay 2 2 | May khoan 1 0 | May mai 1 0
 -- Gợi ý: nếu bạn chỉ ra 4 dòng, thử nghĩ điều kiện loai = 'sua chua' nên đặt ở WHERE hay ở ON.
 -- Viết ở đây:
-
+WITH lich_sua_chua AS (
+  SELECT * FROM lich_bao_tri WHERE loai='sua chua'
+)
+SELECT m.ten AS ten_may, COUNT(lbt.loai) AS so_lan_sua
+FROM may_moc AS m
+  LEFT JOIN lich_sua_chua AS lbt ON m.id=lbt.may_id
+GROUP BY m.id
+ORDER BY m.id ASC;
 
 -- Câu 3 (CTE hoặc subquery)
 -- Máy có giờ chạy cao nhất của MỖI xưởng. Xưởng không có máy thì không cần hiện. Xếp theo tên xưởng.
