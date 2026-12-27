@@ -58,7 +58,9 @@ ORDER BY x.ten;
 -- Mong đợi: xem trước ra 2 dòng (id 7 và 8). Sau UPDATE, id 7 và 8 có ky_thuat_vien_id = 4,
 -- các dòng khác giữ nguyên.
 -- Viết ở đây:
-
+SELECT * FROM lich_bao_tri WHERE ngay>='2026-07-01' AND ky_thuat_vien_id=1;
+UPDATE lich_bao_tri SET ky_thuat_vien_id=4 WHERE ngay>='2026-07-01' AND ky_thuat_vien_id=1;
+SELECT * FROM lich_bao_tri;
 
 -- Câu 5 (TRANSACTION + DELETE)
 -- Lần bảo trì số 4 bị nhập nhầm. Xóa nó cùng các dòng phụ tùng của nó, trong 1 transaction rồi COMMIT.
