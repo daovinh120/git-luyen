@@ -79,9 +79,17 @@ var_dump(tachDong(' may HAN 1;700;B'));
 // Giống COUNT(*) ... GROUP BY xuong bên SQL. Danh sách rỗng thì trả về [].
 // Dùng foreach và ??.
 // Viết hàm ở đây:
+function demTheoXuong(array $ds): array {
+  $result = [];
+  foreach ($ds as $may) {
+    $result[$may['xuong']] = $result[$may['xuong']] ?? 0;
+    $result[$may['xuong']]++;
+  }
 
+  return $result;
+}
 
-// print_r(demTheoXuong($dsMay));
+print_r(demTheoXuong($dsMay));
 // Mong đợi:
 //   Array
 //   (
@@ -89,7 +97,7 @@ var_dump(tachDong(' may HAN 1;700;B'));
 //       [B] => 2
 //       [C] => 1
 //   )
-// echo count(demTheoXuong([])) . PHP_EOL;   // Mong đợi: 0
+echo count(demTheoXuong([])) . PHP_EOL;   // Mong đợi: 0
 
 
 // Câu 4: tongGioTheoXuong(array $ds): array
