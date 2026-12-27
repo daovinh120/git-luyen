@@ -108,7 +108,11 @@ echo count(locTheoXuong($dsMay, 'D')) . PHP_EOL;   // Mong đợi: 0
 // Đầu vào: danh sách máy và id. Đầu ra: máy có id đó, không tìm thấy thì trả về null.
 // Dấu ? trước array nghĩa là "mảng hoặc null".
 // Viết hàm ở đây:
+function timMay(array $ds, int $id): ?array {
+  return array_find($ds, function (array $may) use ($id) {
+    return $may['id'] === $id;
+  });
+}
 
-
-// echo timMay($dsMay, 4)['ten'] . PHP_EOL;   // Mong đợi: May phay 2
-// var_dump(timMay($dsMay, 99));              // Mong đợi: NULL
+echo timMay($dsMay, 4)['ten'] . PHP_EOL;   // Mong đợi: May phay 2
+var_dump(timMay($dsMay, 99));              // Mong đợi: NULL
