@@ -49,12 +49,14 @@ echo moTaMay($dsMay[4]) . PHP_EOL;   // Mong đợi: May khoan 1: 400 gio
 // Câu 2: canBaoTri(int $gioChay): bool
 // Đầu vào: số giờ chạy. Đầu ra: true nếu từ 1000 giờ trở lên, còn lại false.
 // Viết hàm ở đây:
-
+function canBaoTri(int $gioChay): bool {
+  return $gioChay >= 1000;
+}
 
 // var_dump in cả kiểu lẫn giá trị. Dùng nó ở đây vì echo false không hiện gì cả.
-// var_dump(canBaoTri(999));    // Mong đợi: bool(false)
-// var_dump(canBaoTri(1000));   // Mong đợi: bool(true)
-// var_dump(canBaoTri(3100));   // Mong đợi: bool(true)
+var_dump(canBaoTri(999));    // Mong đợi: bool(false)
+var_dump(canBaoTri(1000));   // Mong đợi: bool(true)
+var_dump(canBaoTri(3100));   // Mong đợi: bool(true)
 
 
 // Câu 3: tongGio(array $ds): int
