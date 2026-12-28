@@ -89,6 +89,11 @@ function kiemTra(array $duLieu): array {
 // Ví dụ: themMay($dsMay, ['ten' => 'May han 1', 'gio_chay' => '0', 'xuong' => 'B'])
 //        => 4 máy, máy cuối là ['id' => 4, 'ten' => 'May han 1', 'gio_chay' => 0, 'xuong' => 'B']
 // Viết hàm ở đây:
+function themMay(array $ds, array $duLieu): array {
+    $duLieu['gio_chay'] = (int) $duLieu['gio_chay'];
+    $ds[] = ['id' => count($ds) + 1, ...$duLieu];
+    return $ds;
+}
 
 
 // Câu 4: xử lý khi bấm gửi form
