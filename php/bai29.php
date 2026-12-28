@@ -103,7 +103,7 @@ $dsHien = locMay($dsMay, $xuong);
     ?>
     <form method="GET" action="<?php echo e($_SERVER['PHP_SELF']); ?>">
       <label for="xuong">Xưởng</label>
-      <input type="text" name="xuong" value="<?php echo ! isset($_GET['xuong']) ? e($_GET['xuong']) : 'Nhập tên xưởng'; ?>"/>
+      <input type="text" name="xuong" value="<?php echo e($xuong); ?>"/>
       <button type="submit">Lọc</button>
     </form>
 
@@ -114,7 +114,7 @@ $dsHien = locMay($dsMay, $xuong);
     // - Không có máy nào: chỉ hiện "Không có máy nào", không hiện bảng.
     // Viết HTML ngay dưới dòng đóng thẻ PHP này:
     ?>
-
+    
 
 </body>
 </html>
