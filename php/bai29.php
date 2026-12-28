@@ -67,11 +67,23 @@ function layXuong(array $query): string {
 // $xuong là '' thì trả về cả danh sách. Không có máy nào thì trả về [].
 // Ví dụ: locMay($dsMay, 'A') => 2 máy, locMay($dsMay, '') => 4 máy, locMay($dsMay, 'Z') => []
 // Viết hàm ở đây:
+function locMay(array $ds, string $xuong): array {
+  $xuong = trim($xuong);
+  if ($xuong === '') return $ds;
 
+  $result = [];
+  foreach ($ds as $may) {
+    if ($may['xuong'] === $xuong) {
+      $result[] = $may;
+    }
+  }
+
+  return $result;
+}
 
 // Xong câu 1, 2, 3 thì bỏ dấu // ở 2 dòng dưới, phần HTML sẽ dùng 2 biến này.
-// $xuong = layXuong($_GET);
-// $dsHien = locMay($dsMay, $xuong);
+$xuong = layXuong($_GET);
+$dsHien = locMay($dsMay, $xuong);
 ?>
 <!DOCTYPE html>
 <html lang="vi">
