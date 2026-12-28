@@ -54,7 +54,13 @@ function e(string $chuoi): string {
 // Ví dụ: layXuong(['xuong' => ' a ']) => 'A'
 //        layXuong([])                 => ''
 // Viết hàm ở đây:
+function layXuong(array $query): string {
+  if (! isset($query['xuong']) return '';
 
+  $xuong = trim($query['xuong']);
+  $xuong = strtoupper($xuong);
+  return $xuong;
+}
 
 // Câu 3: locMay(array $ds, string $xuong): array
 // Đầu vào: danh sách máy và tên xưởng. Đầu ra: các máy thuộc xưởng đó.
