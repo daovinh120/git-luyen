@@ -103,7 +103,7 @@ $dsHien = locMay($dsMay, $xuong);
     ?>
     <form method="GET" action="<?php echo e($_SERVER['PHP_SELF']); ?>">
       <label for="xuong">Xưởng</label>
-      <input type="text" name="xuong" value="<?php echo e($xuong); ?>"/>
+      <input type="text" id="xuong"  name="xuong" value="<?php echo e($xuong); ?>"/>
       <button type="submit">Lọc</button>
     </form>
 
