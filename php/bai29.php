@@ -74,8 +74,8 @@ function kiemTra(array $duLieu): array {
         $errors['gio_chay'] = 'Giờ chạy phải là số nguyên từ 0 trở lên';
     }
 
-    if (! in_array($duLieu['gio_chay'], ['A', 'B', 'C'], true)) {
-        $errors['gio_chay'] = 'Xưởng phải là A, B hoặc C';
+    if (! in_array($duLieu['xuong'], ['A', 'B', 'C'], true)) {
+        $errors['xuong'] = 'Xưởng phải là A, B hoặc C';
     }
     
     return $errors;
@@ -148,21 +148,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']) ?>" method="post">
         <div class="form-group">
             <label for="ten">Tên</label>
-            <input type="text" id="ten" name="ten" value="<?php echo isset($loi['ten']) ? e($duLieu['ten']) : ''; ?>"/>
+            <input type="text" id="ten" name="ten" value="<?php echo ! empty($loi) ? e($duLieu['ten'] ?? '') : ''; ?>"/>
             <?php if (isset($loi['ten'])) : ?>
                 <p class="loi"><?php echo e($loi['ten']); ?></p>
             <?php endif; ?>
         </div>
         <div class="form-group">
             <label for="gio_chay">Giờ chạy</label>
-            <input type="text" id="gio_chay" name="gio_chay" value="<?php echo isset($loi['gio_chay']) ? e($duLieu['gio_chay']) : ''; ?>"/>
+            <input type="text" id="gio_chay" name="gio_chay" value="<?php echo ! empty($loi) ? e($duLieu['gio_chay'] ?? '') : ''; ?>"/>
             <?php if (isset($loi['gio_chay'])) : ?>
                 <p class="loi"><?php echo e($loi['gio_chay']); ?></p>
             <?php endif; ?>
         </div>
         <div class="form-group">
             <label for="xuong">Xưởng</label>
-            <input type="text" id="xuong" name="xuong" value="<?php echo isset($loi['xuong']) ? e($duLieu['xuong']) : ''; ?>"/>
+            <input type="text" id="xuong" name="xuong" value="<?php echo ! empty($loi) ? e($duLieu['xuong'] ?? '') : ''; ?>"/>
             <?php if (isset($loi['xuong'])) : ?>
                 <p class="loi"><?php echo e($loi['xuong']); ?></p>
             <?php endif; ?>
