@@ -101,6 +101,11 @@ $dsHien = locMay($dsMay, $xuong);
     // Bấm Lọc xong, ô nhập vẫn giữ chữ vừa tìm (gán vào value, nhớ bọc e()).
     // Viết HTML ngay dưới dòng đóng thẻ PHP này:
     ?>
+    <form method="GET" action="<?php echo e($_SERVER['PHP_SELF']); ?>">
+      <label for="xuong">Xưởng</label>
+      <input type="text" name="xuong" value="<?php echo ! isset($_GET['xuong']) ? e($_GET['xuong']) : 'Nhập tên xưởng'; ?>"/>
+      <button type="submit">Lọc</button>
+    </form>
 
 
     <?php
