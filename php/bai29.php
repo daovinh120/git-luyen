@@ -63,6 +63,23 @@ function layDuLieu(array $post): array {
 // Ví dụ: kiemTra(['ten' => '', 'gio_chay' => '10', 'xuong' => 'A'])
 //        => ['ten' => 'Chưa nhập tên máy']
 // Viết hàm ở đây:
+function kiemTra(array $duLieu): array {
+    $errors = [];
+
+    if ($duLieu['ten'] === '') {
+        $errors['ten'] = 'Chưa nhập tên máy';
+    }
+
+    if (! ctype_digit($duLieu['gio_chay'])) {
+        $errors['gio_chay'] = 'Giờ chạy phải là số nguyên từ 0 trở lên';
+    }
+
+    if (! in_array($duLieu['gio_chay'], ['A', 'B', 'C'], true)) {
+        $errors['gio_chay'] = 'Xưởng phải là A, B hoặc C';
+    }
+    
+    return $errors;
+}
 
 
 // Câu 3: themMay(array $ds, array $duLieu): array
