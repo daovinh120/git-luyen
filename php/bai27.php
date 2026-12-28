@@ -56,10 +56,10 @@ echo chuanHoaTen('MAY HAN 2') . PHP_EOL;       // Mong đợi: May han 2
 //   - 'gio_chay' phải là số nguyên, không phải chuỗi
 // Viết hàm ở đây:
 function tachDong(string $dong): array {
-  [$ten, $gio_chay, $xuong] = explode(';', $dong);
+  [$ten, $gioChay, $xuong] = explode(';', $dong);
   $ten = chuanHoaTen($ten);
-  $gio_chay = (int) $gio_chay;
-  return ['ten' => $ten, 'gio_chay' => $gio_chay, 'xuong' => $xuong];
+  $gioChay = (int) $gioChay;
+  return ['ten' => $ten, 'gio_chay' => $gioChay, 'xuong' => $xuong];
 }
 
 var_dump(tachDong(' may HAN 1;700;B'));
@@ -82,8 +82,8 @@ var_dump(tachDong(' may HAN 1;700;B'));
 function demTheoXuong(array $ds): array {
   $result = [];
   foreach ($ds as $may) {
-    $result[$may['xuong']] = $result[$may['xuong']] ?? 0;
-    $result[$may['xuong']]++;
+    $xuong = $may['xuong'];
+    $result[$xuong] = ($result[$xuong] ?? 0) + 1;
   }
 
   return $result;
@@ -107,8 +107,8 @@ echo count(demTheoXuong([])) . PHP_EOL;   // Mong đợi: 0
 function tongGioTheoXuong(array $ds): array {
   $result = [];
   foreach ($ds as $may) {
-   $result[$may['xuong']] = $result[$may['xuong']] ?? 0;
-   $result[$may['xuong']] += $may['gio_chay'];
+   $xuong = $may['xuong'];
+   $result[$xuong] = ($result[$xuong] ?? 0) + $may['gio_chay'];
   }
   return $result;
 }
@@ -131,8 +131,8 @@ echo count(tongGioTheoXuong([])) . PHP_EOL;   // Mong đợi: 0
 // Viết hàm ở đây:
 function taoBaoCao(array $tong): string {
   $texts = [];
-  foreach ($tong as $xuong => $gio_chay) {
-    $texts[] = 'Xuong ' . $xuong . ': ' . $gio_chay . ' gio';
+  foreach ($tong as $xuong => $gioChay) {
+    $texts[] = 'Xuong ' . $xuong . ': ' . $gioChay . ' gio';
   }
 
   return count($texts) > 0 ? implode(' | ', $texts) : 'Chua co du lieu';
