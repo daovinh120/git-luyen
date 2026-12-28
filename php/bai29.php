@@ -141,6 +141,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // - Ô nào có lỗi thì hiện câu lỗi ngay dưới ô đó, trong thẻ p class="loi".
     // Viết HTML ngay dưới dòng đóng thẻ PHP này:
     ?>
+    <?php if (isset($thongBao)) : ?>
+        <p class="thanh-cong"><?php echo e($thongBao); ?></p>
+    <?php endif; ?>
+
+    <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']) ?>" method="post">
+        <div class="form-group">
+            <label for="ten">Tên</label>
+            <input type="text" id="ten" name="ten" value="<?php echo isset($loi['ten']) ? e($duLieu['ten']) : ''; ?>"/>
+            <?php if (isset($loi['ten'])) : ?>
+                <p class="loi"><?php echo e($loi['ten']); ?></p>
+            <?php endif; ?>
+        </div>
+        <div class="form-group">
+            <label for="gio_chay">Giờ chạy</label>
+            <input type="text" id="gio_chay" name="gio_chay" value="<?php echo isset($loi['gio_chay']) ? e($duLieu['gio_chay']) : ''; ?>"/>
+            <?php if (isset($loi['gio_chay'])) : ?>
+                <p class="loi"><?php echo e($loi['gio_chay']); ?></p>
+            <?php endif; ?>
+        </div>
+        <div class="form-group">
+            <label for="xuong">Xưởng</label>
+            <input type="text" id="xuong" name="xuong" value="<?php echo isset($loi['xuong']) ? e($duLieu['xuong']) : ''; ?>"/>
+            <?php if (isset($loi['xuong'])) : ?>
+                <p class="loi"><?php echo e($loi['xuong']); ?></p>
+            <?php endif; ?>
+        </div>
+        <button type="submit">Thêm</button>
+    </form>
 
 
     <!-- Bảng cho sẵn (không sửa) -->
