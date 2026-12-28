@@ -114,8 +114,31 @@ $dsHien = locMay($dsMay, $xuong);
     // - Không có máy nào: chỉ hiện "Không có máy nào", không hiện bảng.
     // Viết HTML ngay dưới dòng đóng thẻ PHP này:
     ?>
-    
+    <div class="result">
+      <?php if (count($dsHien) > 0) : ?>
+        <table>
+          <thead>
+            <tr>
+              <td>Tên</td>
+              <td>Giờ chạy</td>
+              <td>Xưởng</td>
+            </tr>
+          </thead>
 
+          <tbody>
+            <?php foreach ($dsHien as $may) : ?>
+              <tr>
+                <td><?php echo e($may['ten']); ?></td>
+                <td><?php echo e($may['gio_chay']); ?></td>
+                <td><?php echo e($may['xuong']); ?></td>
+              </tr>
+            <?php endforeach; ?>
+          </tbody>
+        </table>
+      <?php else : ?>
+        <p>Không có máy nào</p>
+      <?php endif; ?>
+    </div>
 </body>
 </html>
 <?php
