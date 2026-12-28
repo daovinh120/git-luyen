@@ -108,7 +108,15 @@ $thongBao = '';                                             // câu báo thành 
 //   3. Nếu không có lỗi: thêm máy vào $dsMay, gán $thongBao = 'Đã thêm máy: ' nối với tên máy,
 //      rồi đưa 3 ô trong $duLieu về '' để form trống lại
 // Viết code ở đây:
-
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $duLieu = layDuLieu($_POST);
+    $loi = kiemTra($duLieu);
+    if (count($loi) === 0) {
+        $dsMay = themMay($dsMay, $duLieu);
+        $thongBao = 'Đã thêm máy: ' . $duLieu['ten'];
+        $duLieu = ['ten' => '', 'gio_chay' => '', 'xuong' => ''];
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="vi">
