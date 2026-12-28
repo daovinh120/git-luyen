@@ -55,7 +55,7 @@ function e(string $chuoi): string {
 //        layXuong([])                 => ''
 // Viết hàm ở đây:
 function layXuong(array $query): string {
-  if (! isset($query['xuong']) return '';
+  if (! isset($query['xuong'])) return '';
 
   $xuong = trim($query['xuong']);
   $xuong = strtoupper($xuong);
@@ -116,6 +116,7 @@ $dsHien = locMay($dsMay, $xuong);
     ?>
     <div class="result">
       <?php if (count($dsHien) > 0) : ?>
+        <p>Có <?= count($dsHien)  ?> máy</p>
         <table>
           <thead>
             <tr>
@@ -129,7 +130,7 @@ $dsHien = locMay($dsMay, $xuong);
             <?php foreach ($dsHien as $may) : ?>
               <tr>
                 <td><?php echo e($may['ten']); ?></td>
-                <td><?php echo e($may['gio_chay']); ?></td>
+                <td><?php echo $may['gio_chay']; ?></td>
                 <td><?php echo e($may['xuong']); ?></td>
               </tr>
             <?php endforeach; ?>
