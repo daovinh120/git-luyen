@@ -98,7 +98,7 @@ function idMoi(array $ds): int {
     if (count($ds) === 0) return 1;
     $ids = array_column($ds, 'id');
     $maxId = max(...$ids);
-    return $maxId;
+    return $maxId + 1;
 }
 
 // Câu 3: xoaMay(array $ds, int $id): array
@@ -140,7 +140,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'
     && in_array($_POST['hanh_dong'], ['them', 'xoa'])
 ) {
     if ($_POST['hanh_dong'] === 'them') {
-        $duLieu = layDsMay($_SESSION);
+        $duLieu = layDuLieu($_POST);
         $loi = kiemTra($duLieu);
         if (count($loi) === 0) {
             $_SESSION['dsMay'] = themMay($dsMay, $duLieu);
@@ -181,6 +181,31 @@ unset($_SESSION['thongBao']);
 
     <!-- Chép form thêm máy của bài 29 vào dưới đây. Trong form thêm 1 ô ẩn:
          type="hidden", name="hanh_dong", value="them" -->
+    <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']) ?>" method="post">
+        <input type="hidden" name="hanh_dong" value="them"/>
+        <div class="form-group">
+            <label for="ten">Tên</label>
+            <input type="text" id="ten" name="ten" value="<?php echo ! empty($loi) ? e($duLieu['ten'] ?? '') : ''; ?>"/>
+            <?php if (isset($loi['ten'])) : ?>
+                <p class="loi"><?php echo e($loi['ten']); ?></p>
+            <?php endif; ?>
+        </div>
+        <div class="form-group">
+            <label for="gio_chay">Giờ chạy</label>
+            <input type="text" id="gio_chay" name="gio_chay" value="<?php echo ! empty($loi) ? e($duLieu['gio_chay'] ?? '') : ''; ?>"/>
+            <?php if (isset($loi['gio_chay'])) : ?>
+                <p class="loi"><?php echo e($loi['gio_chay']); ?></p>
+            <?php endif; ?>
+        </div>
+        <div class="form-group">
+            <label for="xuong">Xưởng</label>
+            <input type="text" id="xuong" name="xuong" value="<?php echo ! empty($loi) ? e($duLieu['xuong'] ?? '') : ''; ?>"/>
+            <?php if (isset($loi['xuong'])) : ?>
+                <p class="loi"><?php echo e($loi['xuong']); ?></p>
+            <?php endif; ?>
+        </div>
+        <button type="submit">Thêm</button>
+    </form>
 
 
     <p>Có <?= count($dsMay) ?> máy</p>
@@ -203,7 +228,11 @@ unset($_SESSION['thongBao']);
                         //   name="id" có value là id của máy ở dòng này
                         // Viết HTML ngay dưới dòng đóng thẻ PHP này:
                         ?>
-
+                        <form action="<?= htmlspecialchars($_SERVER['PHP_SELF']); ?>" method="post">
+                            <input type="hidden" name="hanh_dong" value="xoa" />
+                            <input type="hidden" name="id" value="<?= $may['id']; ?>" />
+                            <button type="submit">Xóa</button>
+                        </form>
                     </td>
                 </tr>
             <?php endforeach; ?>
