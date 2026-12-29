@@ -47,7 +47,7 @@ function e(string $chuoi): string
 function layDuLieu(array $post): array {
     $result = [];
     $result['ten'] = trim($post['ten'] ?? '');
-    $result['gio_chay'] = ($post['gio_chay'] ?? '');
+    $result['gio_chay'] = trim($post['gio_chay'] ?? '');
     $result['xuong'] = trim(strtoupper($post['xuong'] ?? ''));
     return $result;
 }
