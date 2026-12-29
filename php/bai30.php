@@ -107,6 +107,15 @@ function idMoi(array $ds): int {
 // Ví dụ: xoaMay(DS_GOC, 2) => 2 máy, id 1 và 3
 //        xoaMay(DS_GOC, 99) => đủ 3 máy
 // Viết hàm ở đây:
+function xoaMay(array $ds, int $id): array {
+    $result = [];
+    foreach ($ds as $may) {
+        if ($may['id'] === $id) continue;
+        $result[] = $may;
+    }
+
+    return $result;
+}
 
 
 $dsMay = DS_GOC;   // Xong câu 1 thì đổi dòng này thành: $dsMay = layDsMay($_SESSION);
