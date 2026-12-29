@@ -68,7 +68,7 @@ function kiemTra(array $duLieu): array {
 
 function themMay(array $ds, array $duLieu): array {
     $duLieu['gio_chay'] = (int) $duLieu['gio_chay'];
-    $ds[] = ['id' => count($ds) + 1, ...$duLieu];
+    $ds[] = ['id' => idMoi($ds), ...$duLieu];
     return $ds;
 }
 
@@ -94,7 +94,12 @@ function layDsMay(array $session): array {
 //        idMoi([]) => 1
 // Viết xong thì sửa themMay ở trên để dùng idMoi.
 // Viết hàm ở đây:
-
+function idMoi(array $ds): int {
+    if (count($ds) === 0) return 1;
+    $ids = array_column($ds, 'id');
+    $maxId = max(...$ids);
+    return $maxId;
+}
 
 // Câu 3: xoaMay(array $ds, int $id): array
 // Đầu vào: danh sách máy và id cần xóa. Đầu ra: danh sách không còn máy đó.
