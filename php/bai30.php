@@ -118,7 +118,7 @@ function xoaMay(array $ds, int $id): array {
 }
 
 
-$dsMay = DS_GOC;   // Xong câu 1 thì đổi dòng này thành: $dsMay = layDsMay($_SESSION);
+$dsMay = layDsMay($_SESSION);   // Xong câu 1 thì đổi dòng này thành: $dsMay = layDsMay($_SESSION);
 $duLieu = ['ten' => '', 'gio_chay' => '', 'xuong' => ''];
 $loi = [];
 
@@ -135,7 +135,27 @@ $loi = [];
 //           - $_SESSION['thongBao'] = 'Đã xóa máy'
 //           - header Location rồi exit
 // Viết code ở đây:
-
+if ($_SERVER['REQUEST_METHOD'] === 'POST' 
+    && isset($_POST['hanh_dong']) 
+    && in_array($_POST['hanh_dong'], ['them', 'xoa'])
+) {
+    if ($_POST['hanh_dong'] === 'them') {
+        $duLieu = layDsMay($_SESSION);
+        $loi = kiemTra($duLieu);
+        if (count($loi) === 0) {
+            $_SESSION['dsMay'] = themMay($dsMay, $duLieu);
+            $_SESSION['thongBao'] = 'Đã thêm máy: ' . $duLieu['ten'];
+            header('Location: bai30.php');
+            exit;
+        }
+    } elseif ($_POST['hanh_dong'] === 'xoa') {
+        $id = (int) $_POST['id'];
+        $_SESSION['dsMay'] = xoaMay($dsMay, $id);
+        $_SESSION['thongBao'] = 'Đã xóa máy';
+        header('Location: bai30.php');
+        exit;
+    }
+}
 
 // Thông báo chỉ hiện 1 lần: lấy từ session ra biến, rồi xóa khỏi session (cho sẵn, không sửa).
 $thongBao = $_SESSION['thongBao'] ?? '';
