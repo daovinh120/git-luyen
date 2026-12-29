@@ -97,7 +97,7 @@ function layDsMay(array $session): array {
 function idMoi(array $ds): int {
     if (count($ds) === 0) return 1;
     $ids = array_column($ds, 'id');
-    $maxId = max(...$ids);
+    $maxId = max($ids);
     return $maxId + 1;
 }
 
@@ -149,7 +149,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST'
             exit;
         }
     } elseif ($_POST['hanh_dong'] === 'xoa') {
-        $id = (int) $_POST['id'];
+        $id = (int) $_POST['id'] ?? 0;
         $_SESSION['dsMay'] = xoaMay($dsMay, $id);
         $_SESSION['thongBao'] = 'Đã xóa máy';
         header('Location: bai30.php');
