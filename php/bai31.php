@@ -108,12 +108,16 @@ var_dump(timMay($pdo, 99));              // Mong đợi: NULL
 // Câu 4: themMay(PDO $pdo, string $ten, int $gioChay, string $xuong): int
 // Việc làm: INSERT 1 máy. Đầu ra: id của máy vừa thêm, kiểu số nguyên.
 // Viết hàm ở đây:
+function themMay(PDO $pdo, string $ten, int $gioChay, string $xuong): int {
+    $stmt = $pdo->prepare('INSERT INTO may(ten, gio_chay, xuong) VALUES (:ten, :gio_chay, :xuong);');
+    $stmt->execute(['ten' => $ten, 'gio_chay' => $gioChay, 'xuong' => $xuong,]);
+    return (int) $pdo->lastInsertId();
+}
 
-
-// $id = themMay($pdo, "May han O'Neil", 0, 'B');
-// var_dump(is_int($id));                      // Mong đợi: bool(true)
-// echo timMay($pdo, $id)['ten'] . PHP_EOL;    // Mong đợi: May han O'Neil
-// echo count(layTatCa($pdo)) . PHP_EOL;       // Mong đợi: 5
+$id = themMay($pdo, "May han O'Neil", 0, 'B');
+var_dump(is_int($id));                      // Mong đợi: bool(true)
+echo timMay($pdo, $id)['ten'] . PHP_EOL;    // Mong đợi: May han O'Neil
+echo count(layTatCa($pdo)) . PHP_EOL;       // Mong đợi: 5
 
 
 // Câu 5: xoaMay(PDO $pdo, int $id): bool
