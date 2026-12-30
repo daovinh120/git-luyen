@@ -123,11 +123,15 @@ echo count(layTatCa($pdo)) . PHP_EOL;       // Mong đợi: 5
 // Câu 5: xoaMay(PDO $pdo, int $id): bool
 // Việc làm: DELETE máy có id đó. Đầu ra: true nếu có xóa được, false nếu id không tồn tại.
 // Viết hàm ở đây:
+function xoaMay(PDO $pdo, int $id): bool {
+    $stmt = $pdo->prepare('DELETE FROM may WHERE id=:id;');
+    $stmt->execute(['id' => $id]);
+    return $stmt->rowCount() > 0;
+}
 
-
-// var_dump(xoaMay($pdo, $id));             // Mong đợi: bool(true)
-// var_dump(xoaMay($pdo, $id));             // Mong đợi: bool(false), vì vừa xóa rồi
-// echo count(layTatCa($pdo)) . PHP_EOL;    // Mong đợi: 4
+var_dump(xoaMay($pdo, $id));             // Mong đợi: bool(true)
+var_dump(xoaMay($pdo, $id));             // Mong đợi: bool(false), vì vừa xóa rồi
+echo count(layTatCa($pdo)) . PHP_EOL;    // Mong đợi: 4
 
 
 /*
