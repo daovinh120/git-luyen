@@ -94,10 +94,15 @@ echo count(layTheoXuong($pdo, "A' OR '1'='1")) . PHP_EOL;   // Mong đợi: 0 (r
 // Đầu ra: máy có id đó, không có thì trả về null.
 // Chú ý: fetch() trả về false khi không có dòng nào, còn hàm này phải trả về null.
 // Viết hàm ở đây:
+function timMay(PDO $pdo, int $id): ?array {
+    $stmt = $pdo->prepare('SELECT * FROM may WHERE id=:id');
+    $stmt->execute(['id' => $id]);
+    $may = $stmt->fetch();
+    return $may ? $may : null;
+}
 
-
-// echo timMay($pdo, 3)['ten'] . PHP_EOL;   // Mong đợi: May phay 1
-// var_dump(timMay($pdo, 99));              // Mong đợi: NULL
+echo timMay($pdo, 3)['ten'] . PHP_EOL;   // Mong đợi: May phay 1
+var_dump(timMay($pdo, 99));              // Mong đợi: NULL
 
 
 // Câu 4: themMay(PDO $pdo, string $ten, int $gioChay, string $xuong): int
