@@ -79,11 +79,15 @@ foreach (layTatCa($pdo) as $may) {
 // Đầu ra: các máy thuộc xưởng đó, xếp theo id. Không có máy nào thì trả về [].
 // Bắt buộc dùng prepare + execute.
 // Viết hàm ở đây:
+function layTheoXuong(PDO $pdo, string $xuong): array {
+    $stmt = $pdo->prepare('SELECT * FROM may WHERE xuong=:xuong ORDER BY id ASC');
+    $stmt->execute(['xuong' => $xuong]);
+    return $stmt->fetchAll();
+}
 
-
-// echo count(layTheoXuong($pdo, 'A')) . PHP_EOL;              // Mong đợi: 2
-// echo count(layTheoXuong($pdo, 'Z')) . PHP_EOL;              // Mong đợi: 0
-// echo count(layTheoXuong($pdo, "A' OR '1'='1")) . PHP_EOL;   // Mong đợi: 0 (ra 4 là bị SQL injection)
+echo count(layTheoXuong($pdo, 'A')) . PHP_EOL;              // Mong đợi: 2
+echo count(layTheoXuong($pdo, 'Z')) . PHP_EOL;              // Mong đợi: 0
+echo count(layTheoXuong($pdo, "A' OR '1'='1")) . PHP_EOL;   // Mong đợi: 0 (ra 4 là bị SQL injection)
 
 
 // Câu 3: timMay(PDO $pdo, int $id): ?array
