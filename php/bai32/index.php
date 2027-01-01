@@ -47,11 +47,37 @@ unset($_SESSION['thongBao']);
 
     <!-- CÂU 3: chép form thêm máy của bài 30 vào dưới đây -->
 
-
     <!-- CÂU 2: viết dòng "Có 4 máy" và bảng 5 cột: ID, Tên, Giờ chạy, Xưởng, cột cuối để trống tiêu đề.
          CÂU 4: cột cuối có form nút Xóa như bài 30.
          CÂU 5: cột cuối có thêm link Sửa, trỏ tới sua.php?id=... của máy ở dòng đó. -->
-
+    <div id="result">
+        <?php if (count($dsMay) === 0): ?>
+            <p>Chưa có máy nào</p>
+        <?php else: ?>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Tên</th>
+                        <th>Giờ chạy</th>
+                        <th>Xưởng</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($dsMay as $may): ?>
+                        <tr>
+                            <td><?= e($may['ID']) ?></td>
+                            <td><?= e($may['ten']) ?></td>
+                            <td><?= e($may['gio_chay']) ?></td>
+                            <td><?= e($may['xuong']) ?></td>
+                            <td></td>
+                        </tr>
+                    <?php endforeach ?>
+                </tbody>
+            </table>
+        <?php endif; ?>
+    </div>
 
 </body>
 </html>
