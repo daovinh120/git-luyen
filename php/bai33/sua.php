@@ -3,6 +3,8 @@ declare(strict_types=1);
 session_start();
 require __DIR__ . '/ham.php';
 
+yeuCauDangNhap();
+
 $pdo = ketNoi(require __DIR__ . '/../cau-hinh.php');
 
 // CÂU 5: trang sửa máy, mở bằng địa chỉ sua.php?id=3

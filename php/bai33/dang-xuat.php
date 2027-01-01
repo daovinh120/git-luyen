@@ -2,6 +2,8 @@
 declare(strict_types=1);
 session_start();
 
+yeuCauDangNhap();
+
 // CÂU 5: đăng xuất
 // Chỉ đăng xuất khi REQUEST_METHOD là 'POST':
 //   unset($_SESSION['nguoiDung']), rồi session_regenerate_id(true)

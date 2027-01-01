@@ -132,3 +132,10 @@ function kiemTraDangNhap(PDO $pdo, string $ten, string $matKhau): ?array {
         ? ['id' => $nguoi_dung['id'], 'ten' => $nguoi_dung['ten_dang_nhap'], ] 
         : null;
 }
+
+function yeuCauDangNhap(): void {
+    if (! isset($_SESSION['nguoiDung'])) {
+        header('Location: dang-nhap.php');
+        exit;
+    }
+}

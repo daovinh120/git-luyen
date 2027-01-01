@@ -3,6 +3,8 @@ declare(strict_types=1);
 session_start();
 require __DIR__ . '/ham.php';
 
+yeuCauDangNhap();
+
 $pdo = ketNoi(require __DIR__ . '/../cau-hinh.php');
 $duLieu = ['ten' => '', 'gio_chay' => '', 'xuong' => ''];
 $loi = [];
