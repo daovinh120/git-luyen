@@ -82,7 +82,22 @@ $loi = '';
          (type="password", name="mat_khau") và nút "Đăng nhập". Mỗi ô có label bấm được.
          Nhập sai thì ô tên giữ chữ vừa gõ, ô mật khẩu luôn để trống. -->
 
-
+    <form action="<?= e($_SERVER['PHP_SELF']) ?>" method="post">
+      <div class="form-group">
+        <label for="ten">Tên</label>
+        <input type="text" name="ten" id="ten" value="<?= e($_POST['ten'] ?? '') ?>" />
+      </div>
+      <div class="form-group">
+        <label for="mat_khau">Mật khẩu</label>
+        <input type="password" name="mat_khau" id="mat_khau"/>
+      </div>
+      <div class="form-group">
+        <button type="submit">Đăng nhập</button>
+      </div>
+      <?php if ($loi !== '') : ?>
+        <p class="loi"><?= e($loi) ?></p>
+      <?php endif ?>
+    </form>
 </body>
 </html>
 <?php
