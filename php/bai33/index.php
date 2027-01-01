@@ -61,6 +61,11 @@ unset($_SESSION['thongBao']);
     </style>
 </head>
 <body>
+    <div class="user">
+        <p class="name">Xin chào, <?= e($_SESSION['nguoiDung']['ten']) ?></p>
+        <form action="dang-xuat.php" method="post"><button type="submit">Đăng xuất</button></form>
+    </div>
+
     <h1>Quản lý máy</h1>
 
     <?php if ($thongBao !== ''): ?>
