@@ -98,7 +98,7 @@ function timMay(PDO $pdo, int $id): ?array {
     $stmt = $pdo->prepare('SELECT * FROM may WHERE id=:id');
     $stmt->execute(['id' => $id]);
     $may = $stmt->fetch();
-    return $may ? $may : null;
+    return $may ?: null;
 }
 
 echo timMay($pdo, 3)['ten'] . PHP_EOL;   // Mong đợi: May phay 1
