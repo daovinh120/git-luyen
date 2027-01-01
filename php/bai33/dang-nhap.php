@@ -3,6 +3,7 @@ declare(strict_types=1);
 session_start();
 require __DIR__ . '/ham.php';
 
+$pdo = ketNoi(require __DIR__ . '/../cau-hinh.php');
 /*
 BÀI 33: ĐĂNG NHẬP, ĐĂNG XUẤT
 
@@ -62,7 +63,19 @@ $loi = '';
 //             Dùng đúng 1 câu này cho cả hai trường hợp. Nếu báo riêng "sai mật khẩu"
 //             thì kẻ xấu biết tên đăng nhập đó có thật.
 // Viết code ở đây:
-
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  $ten = trim($_POST['ten'] ?? '');
+  $matKhau = $_POST['mat_khau'] ?? '';
+  $user = kiemTraDangNhap($pdo, $ten, $matKhau);
+  if (! $user) {
+    $loi = 'Sai tên đăng nhập hoặc mật khẩu';
+  } else {
+    session_regenerate_id(true);
+    $_SESSION['nguoiDung'] = $user;
+    header('Location: index.php');
+    exit;
+  }
+}
 ?>
 <!DOCTYPE html>
 <html lang="vi">
@@ -85,7 +98,7 @@ $loi = '';
     <form action="<?= e($_SERVER['PHP_SELF']) ?>" method="post">
       <div class="form-group">
         <label for="ten">Tên</label>
-        <input type="text" name="ten" id="ten" value="<?= e($_POST['ten'] ?? '') ?>" />
+        <input type="text" name="ten" id="ten" value="<?= e($ten) ?>" />
       </div>
       <div class="form-group">
         <label for="mat_khau">Mật khẩu</label>
