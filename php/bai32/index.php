@@ -25,7 +25,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['hanh_dong'])) {
             $duLieu = layDuLieu($_POST);
             $loi = kiemTra($duLieu);
             if (count($loi) === 0 
-                && themMay($pdo, $duLieu['ten'], $duLieu['gio_chay'], $duLieu['xuong'])) {
+                && themMay($pdo, $duLieu['ten'], (int) $duLieu['gio_chay'], $duLieu['xuong'])) {
                 $_SESSION['thongBao'] = 'Đã thêm máy: ' . $duLieu['ten'];
                 header('Location: index.php');
                 exit;
