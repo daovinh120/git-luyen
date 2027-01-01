@@ -31,6 +31,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['hanh_dong'])) {
                 exit;
             }
             break;
+
+        case 'xoa':
+            $_SESSION['thongBao'] = (xoaMay($pdo, (int) $_POST['id'] ?? 0))
+                ? 'Đã xóa máy' : 'Máy không tồn tại';
+            header('Location: index.php');
+            exit;
     }
 }
 
@@ -110,7 +116,13 @@ unset($_SESSION['thongBao']);
                             <td><?= e($may['ten']) ?></td>
                             <td><?= $may['gio_chay'] ?></td>
                             <td><?= e($may['xuong']) ?></td>
-                            <td></td>
+                            <td>
+                                <form action="<?= e($_SERVER['PHP_SELF']) ?>" method="post">
+                                    <input type="hidden" name="hanh_dong" value="xoa"/>
+                                    <input type="hidden" name="id" value="<?= $may['id'] ?>" />
+                                    <button type="submit">Xóa</button>
+                                </form>
+                            </td>
                         </tr>
                     <?php endforeach ?>
                 </tbody>
