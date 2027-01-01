@@ -123,3 +123,12 @@ function taoNguoiDung(PDO $pdo, string $ten, string $matKhau): int {
     $stmt->execute(['ten' => $ten, 'matKhau' => $hashPassword,]);
     return (int) $pdo->lastInsertId();
 }
+
+function kiemTraDangNhap(PDO $pdo, string $ten, string $matKhau): ?array {
+    $stmt = $pdo->prepare('SELECT * FROM nguoi_dung WHERE ten_dang_nhap=:ten;');
+    $stmt->execute(['ten' => $ten,]);
+    $nguoi_dung = $stmt->fetch();
+    return ($nguoi_dung && password_verify($matKhau, $nguoi_dung['mat_khau_hash']))
+        ? ['id' => $nguoi_dung['id'], 'ten' => $nguoi_dung['ten_dang_nhap'], ] 
+        : null;
+}
