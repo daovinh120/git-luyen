@@ -70,9 +70,7 @@ function kiemTra(array $duLieu): array {
         $errors['ten'] = 'Tên máy tối đa 50 ký tự';
     }
 
-    if (! ctype_digit($duLieu['gio_chay'])) {
-        $errors['gio_chay'] = 'Giờ chạy phải là số nguyên từ 0 trở lên';
-    } elseif (intval($duLieu['gio_chay']) < 0 || intval($duLieu['gio_chay']) > 1000000) {
+    if (! ctype_digit($duLieu['gio_chay']) || intval($duLieu['gio_chay']) < 0 || intval($duLieu['gio_chay']) > 1000000) {
         $errors['gio_chay'] = 'Giờ chạy phải là số nguyên từ 0 đến 1000000';
     }
 

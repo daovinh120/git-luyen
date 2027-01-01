@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['hanh_dong'])) {
             break;
 
         case 'xoa':
-            $_SESSION['thongBao'] = (xoaMay($pdo, (int) $_POST['id'] ?? 0))
+            $_SESSION['thongBao'] = (xoaMay($pdo, (int) ($_POST['id'] ?? 0)))
                 ? 'Đã xóa máy' : 'Máy không tồn tại';
             header('Location: index.php');
             exit;
@@ -95,6 +95,7 @@ unset($_SESSION['thongBao']);
     <!-- CÂU 2: viết dòng "Có 4 máy" và bảng 5 cột: ID, Tên, Giờ chạy, Xưởng, cột cuối để trống tiêu đề.
          CÂU 4: cột cuối có form nút Xóa như bài 30.
          CÂU 5: cột cuối có thêm link Sửa, trỏ tới sua.php?id=... của máy ở dòng đó. -->
+    <p>Có <?= count($dsMay) ?> máy</p>
     <div id="result">
         <?php if (count($dsMay) === 0): ?>
             <p>Chưa có máy nào</p>

@@ -20,7 +20,7 @@ $pdo = ketNoi(require __DIR__ . '/../cau-hinh.php');
 //               header('Location: index.php') rồi exit.
 //
 // Viết code ở đây:
-$id = (int) $_GET['id'] ?? 0;
+$id = (int) ($_GET['id'] ?? 0);
 $currentMay = timMay($pdo, $id);
 
 if (! $currentMay) {
