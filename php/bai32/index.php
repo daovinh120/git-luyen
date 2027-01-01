@@ -22,7 +22,7 @@ $loi = [];
 
 
 // CÂU 2: lấy danh sách máy từ MySQL
-$dsMay = [];   // Đổi [] thành lời gọi hàm layTatCa
+$dsMay = layTatCa($pdo);   // Đổi [] thành lời gọi hàm layTatCa
 
 $thongBao = $_SESSION['thongBao'] ?? '';
 unset($_SESSION['thongBao']);
