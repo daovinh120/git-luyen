@@ -20,7 +20,28 @@ $pdo = ketNoi(require __DIR__ . '/../cau-hinh.php');
 //               header('Location: index.php') rồi exit.
 //
 // Viết code ở đây:
+$id = (int) $_GET['id'] ?? 0;
+$currentMay = timMay($pdo, $id);
 
+if (! $currentMay) {
+  http_response_code(404);
+  echo 'Không tìm thấy máy';
+  exit;
+}
+
+// Xu ly post
+$duLieu = ['ten' => $currentMay['ten'], 'gio_chay' => $currentMay['gio_chay'], 'xuong' => $currentMay['xuong'],];
+$loi = [];
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+  $duLieu = layDuLieu($_POST);
+  $loi = kiemTra($duLieu);
+  if (count($loi) === 0) {
+    suaMay($pdo, $id, $duLieu['ten'], (int) $duLieu['gio_chay'], $duLieu['xuong']);
+    $_SESSION['thongBao'] = 'Đã sửa máy: ' . $duLieu['ten'];
+    header('Location: index.php');
+    exit;
+  }
+}
 ?>
 <!DOCTYPE html>
 <html lang="vi">
@@ -37,8 +58,33 @@ $pdo = ketNoi(require __DIR__ . '/../cau-hinh.php');
 
     <!-- Form method="post", không ghi action thì form tự gửi về đúng địa chỉ đang mở,
          giữ nguyên ?id=3. Gồm 3 ô như form thêm, nút "Lưu" và link "Quay lại" về index.php. -->
-
-
+    <form method="post">
+      <div class="form-group">
+        <label for="ten">Tên</label>
+        <input type="text" name="ten" id="ten" value="<?= e($duLieu['ten']) ?>"/>
+        <?php if (isset($loi['ten'])): ?>
+          <p class="loi"><?= e($loi['ten']) ?></p>
+        <?php endif ?>
+      </div>
+      <div class="form-group">
+        <label for="gioChay">Giờ chạy</label>
+        <input type="text" name="gio_chay" id="gioChay" value="<?= e((string) $duLieu['gio_chay']) ?>"/>
+        <?php if (isset($loi['gio_chay'])): ?>
+          <p class="loi"><?= e($loi['gio_chay']) ?></p>
+        <?php endif ?>
+      </div>
+      <div class="form-group">
+        <label for="xuong">Xưởng</label>
+        <input type="text" name="xuong" id="xuong" value="<?= e($duLieu['xuong']) ?>"/>
+        <?php if (isset($loi['xuong'])): ?>
+          <p class="loi"><?= e($loi['xuong']) ?></p>
+        <?php endif ?>
+      </div>
+      <div class="form-group">
+        <button type="submit">Sửa</button>
+        <a href="index.php">Quay lại</a>
+      </div>
+    </form>
 </body>
 </html>
 <?php

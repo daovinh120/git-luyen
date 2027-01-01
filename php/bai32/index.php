@@ -117,6 +117,7 @@ unset($_SESSION['thongBao']);
                             <td><?= $may['gio_chay'] ?></td>
                             <td><?= e($may['xuong']) ?></td>
                             <td>
+                                <a href="sua.php?id=<?= $may['id'] ?>">Sửa</a>
                                 <form action="<?= e($_SERVER['PHP_SELF']) ?>" method="post">
                                     <input type="hidden" name="hanh_dong" value="xoa"/>
                                     <input type="hidden" name="id" value="<?= $may['id'] ?>" />
