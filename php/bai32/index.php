@@ -19,6 +19,20 @@ $loi = [];
 // Cả hai trường hợp đều chuyển về index.php rồi exit.
 //
 // Viết code câu 3 và 4 ở đây:
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['hanh_dong'])) {
+    switch ($_POST['hanh_dong']) {
+        case 'them':
+            $duLieu = layDuLieu($_POST);
+            $loi = kiemTra($duLieu);
+            if (count($loi) === 0 
+                && themMay($pdo, $duLieu['ten'], $duLieu['gio_chay'], $duLieu['xuong'])) {
+                $_SESSION['thongBao'] = 'Đã thêm máy: ' . $duLieu['ten'];
+                header('Location: index.php');
+                exit;
+            }
+            break;
+    }
+}
 
 
 // CÂU 2: lấy danh sách máy từ MySQL
@@ -46,6 +60,31 @@ unset($_SESSION['thongBao']);
     <?php endif; ?>
 
     <!-- CÂU 3: chép form thêm máy của bài 30 vào dưới đây -->
+    <form action="<?php echo htmlspecialchars($_SERVER['PHP_SELF']) ?>" method="post">
+        <input type="hidden" name="hanh_dong" value="them"/>
+        <div class="form-group">
+            <label for="ten">Tên</label>
+            <input type="text" id="ten" name="ten" value="<?php echo ! empty($loi) ? e($duLieu['ten'] ?? '') : ''; ?>"/>
+            <?php if (isset($loi['ten'])) : ?>
+                <p class="loi"><?php echo e($loi['ten']); ?></p>
+            <?php endif; ?>
+        </div>
+        <div class="form-group">
+            <label for="gio_chay">Giờ chạy</label>
+            <input type="text" id="gio_chay" name="gio_chay" value="<?php echo ! empty($loi) ? e($duLieu['gio_chay'] ?? '') : ''; ?>"/>
+            <?php if (isset($loi['gio_chay'])) : ?>
+                <p class="loi"><?php echo e($loi['gio_chay']); ?></p>
+            <?php endif; ?>
+        </div>
+        <div class="form-group">
+            <label for="xuong">Xưởng</label>
+            <input type="text" id="xuong" name="xuong" value="<?php echo ! empty($loi) ? e($duLieu['xuong'] ?? '') : ''; ?>"/>
+            <?php if (isset($loi['xuong'])) : ?>
+                <p class="loi"><?php echo e($loi['xuong']); ?></p>
+            <?php endif; ?>
+        </div>
+        <button type="submit">Thêm</button>
+    </form>
 
     <!-- CÂU 2: viết dòng "Có 4 máy" và bảng 5 cột: ID, Tên, Giờ chạy, Xưởng, cột cuối để trống tiêu đề.
          CÂU 4: cột cuối có form nút Xóa như bài 30.
@@ -67,9 +106,9 @@ unset($_SESSION['thongBao']);
                 <tbody>
                     <?php foreach ($dsMay as $may): ?>
                         <tr>
-                            <td><?= e($may['ID']) ?></td>
+                            <td><?= $may['id'] ?></td>
                             <td><?= e($may['ten']) ?></td>
-                            <td><?= e($may['gio_chay']) ?></td>
+                            <td><?= $may['gio_chay'] ?></td>
                             <td><?= e($may['xuong']) ?></td>
                             <td></td>
                         </tr>
